@@ -1,79 +1,61 @@
-import React from 'react'
+import React from "react";
 import { Link } from "react-router-dom";
-import {
-  Bell,
-  Settings,
-  UserCircle,
-  Plus,
-} from "lucide-react";
 
-
-
-const DashboardHeader = ({
-  title,
-  subtitle,
-}) => {
-
-
-  const today = new Date().toLocaleDateString("en-GB", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
-
-
+const DashboardHeader = () => {
   return (
-    <div className="flex flex-col md:flex-row justify-between items-center bg-white shadow-md rounded-xl p-6 mb-6">
+    <div className="
+      flex
+      flex-col
+      gap-5
+      rounded-2xl
+      bg-white
+      p-5
+      shadow-sm
+      ring-1
+      ring-gray-100
+      sm:p-6
+      md:flex-row
+      md:items-center
+      md:justify-between
+    ">
 
-      {/* Left Section */}
+      <div className="min-w-0">
 
-      <div>
+        <p className="text-sm font-semibold text-blue-600">
+          Student Management
+        </p>
 
-        <h1 className="text-3xl font-bold text-gray-800">
-          {title}
+        <h1 className="mt-1 text-2xl font-bold text-gray-900 sm:text-3xl">
+          Dashboard
         </h1>
 
-        <p className="text-gray-700 font-bold mt-2">
-          {subtitle}
-        </p>
-        <p className="text-sm text-black font-medium mt-2">
-          {today}
+        <p className="mt-2 text-sm text-gray-500">
+          Manage students and monitor your academic data.
         </p>
 
       </div>
 
-      {/* Right Section */}
-
-      <div className="flex items-center gap-4">
-
-        <Bell
-          size={22}
-          className="cursor-pointer text-gray-600 hover:text-blue-600"
-        />
-
-        <Settings
-          size={22}
-          className="cursor-pointer text-gray-600 hover:text-blue-600"
-        />
-
-        <UserCircle
-          size={28}
-          className="cursor-pointer text-gray-600 hover:text-blue-600"
-        />
-
-        <Link
-          to="/addstudent"
-          className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition"
-        >
-          <Plus size={18} />
-          Add Student
-        </Link>
-
-      </div>
-
-
-
+      <Link
+        to="/addstudent"
+        className="
+          inline-flex
+          w-full
+          items-center
+          justify-center
+          rounded-xl
+          bg-blue-600
+          px-5
+          py-3
+          text-sm
+          font-semibold
+          text-white
+          transition
+          hover:bg-blue-700
+          sm:w-auto
+        "
+      >
+        + Add Student
+      </Link>
 
     </div>
   );

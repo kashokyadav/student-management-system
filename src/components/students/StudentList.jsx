@@ -1,27 +1,25 @@
-import React from 'react'
-import StudentCard from '../StudentCard'
+import React from "react";
+import StudentCard from "../StudentCard";
 
 const StudentList = ({
-        sortedStudents,
-        onDelete,
-        onEdit
-    }) => {
-
-
-    console.log("StudentList Props");
-    console.log(onDelete);
-    console.log(onEdit);
-        
-
-    
+  sortedStudents,
+  onDelete,
+  onEdit,
+}) => {
   return (
-    <div>
+    <div className="mt-6">
 
-      <div className="grid grid-cols-3 gap-6">
+      {sortedStudents.length > 0 ? (
 
-        {sortedStudents.length>0? (
+        <div className="
+          grid
+          grid-cols-1
+          gap-5
+          sm:grid-cols-2
+          xl:grid-cols-3
+        ">
 
-          sortedStudents.map((student) => (
+          {sortedStudents.map((student) => (
             <StudentCard
               key={student.id}
               id={student.id}
@@ -32,19 +30,28 @@ const StudentList = ({
               onDelete={onDelete}
               onEdit={onEdit}
             />
-          ))
+          ))}
 
-        ) : (
+        </div>
 
-          <h2 className="text-xl font-semibold text-white">
-            No students found.
+      ) : (
+
+        <div className="rounded-2xl bg-white p-8 text-center shadow-sm ring-1 ring-gray-100 sm:p-10">
+
+          <h2 className="text-lg font-semibold text-gray-800">
+            No students found
           </h2>
-        )}
 
-      </div>
+          <p className="mt-2 text-sm text-gray-400">
+            Try changing your search or filter.
+          </p>
+
+        </div>
+
+      )}
 
     </div>
-  )
-}
+  );
+};
 
-export default StudentList
+export default StudentList;

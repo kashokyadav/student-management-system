@@ -1,154 +1,164 @@
-import React from "react";
-import { useState, useContext } from "react";
+import React, {
+  useContext,
+  useState,
+} from "react";
+
 import StudentContext from "../context/StudentContext";
-import StudentForm from "../components/students/StudentForm";
-import StudentFilters from '../components/students/StudentFilters';
-import StudentList from '../components/students/StudentList';
-import StudentRow from "../components/students/StudentRow";
-import StudentTable from "../components/students/StudentTable";
+
+import StudentFilters from "../components/students/StudentFilters";
+import StudentList from "../components/students/StudentList";
 
 const Students = () => {
 
+  const {
+    students,
+    setStudents,
+  } = useContext(StudentContext);
+
+  const [searchTerm, setSearchTerm] =
+    useState("");
+
+  const [selectedCourse, setSelectedCourse] =
+    useState("All");
+
+  const [sortOption, setSortOption] =
+    useState("default");
 
 
-  const { students, setStudents } = useContext(StudentContext);
-
-  // searching 
-  const [searchTerm, setSearchTerm] = useState("");
-  const [selectedCourse, setSelectedCourse] = useState("All");
-  // sorting 
-  const [sortOption, setSortOption] = useState("default");
- 
-
-// // functions
-
-  function handleAddStudent(event) {
-    event.preventDefault();
-
-    if (!name || !course || !age) {
-      alert("Please fill all fields");
-      return;
-    }
-
-    if (editingStudent) {
-      // Update existing student
-
-      const updatedStudents = students.map((student) => {
-        if (student.id === editingStudent.id) {
-          return {
-            ...student,
-            name: name.trim(),
-            course: course.trim().toLowerCase(),
-            age: Number(age),
-          };
-        }
-
-        return student;
-      });
-
-      setStudents(updatedStudents);
-
-      setEditingStudent(null);
-    } else {
-      // Add new student
-
-      const newStudent = {
-        id: Date.now(),
-        name: name.trim(),
-        course: course.trim(),
-        age: Number(age),
-      };
-      console.log("New Student:", newStudent);
-
-      const updatedStudents = [...students, newStudent];
-      console.log("Updated Students:", updatedStudents);
-
-      setStudents(updatedStudents);
-    }
-
-    setName("");
-    setCourse("");
-    setAge("");
-  }
-
-
-// functions
+  // DELETE
   function handleDeleteStudent(id) {
 
-    const updatedStudents = students.filter((student) => {
-      return student.id !== id;
-    });
+    const updatedStudents =
+      students.filter(
+        (student) => student.id !== id
+      );
 
     setStudents(updatedStudents);
   }
 
 
+  // EDIT
   function handleEditStudent(student) {
 
-    setEditingStudent(student);
+    console.log(
+      "Edit student:",
+      student
+    );
 
-    setName(student.name);
-    setCourse(student.course);
-    setAge(student.age);
+    // Later connect this to
+    // Edit Student page.
   }
 
 
+  // SEARCH
+  const search =
+    searchTerm.toLowerCase().trim();
 
-//  filter 
 
-  const search = searchTerm.toLowerCase().trim();
-  //  searh filtering 
-  const filteredStudents = students.filter((student) => {
+  // FILTER
+  const filteredStudents =
+    students.filter((student) => {
 
       const matchesSearch =
-          student.name.toLowerCase().includes(search) ||
-          student.course.toLowerCase().includes(search) ||
-          student.age.toString().includes(search);
+        student.name
+          .toLowerCase()
+          .includes(search) ||
+
+        student.course
+          .toLowerCase()
+          .includes(search) ||
+
+        student.age
+          .toString()
+          .includes(search);
+
 
       const matchesCourse =
-          selectedCourse === "All" ||
-          student.course.toLowerCase() === selectedCourse.toLowerCase();
-      return matchesSearch && matchesCourse;
+        selectedCourse === "All" ||
 
-  });
+        student.course
+          .toLowerCase() ===
+          selectedCourse.toLowerCase();
 
 
-  // sorting
-  const sortedStudents = [...filteredStudents];
+      return (
+        matchesSearch &&
+        matchesCourse
+      );
+    });
+
+
+  // SORT
+  const sortedStudents =
+    [...filteredStudents];
+
 
   if (sortOption === "nameAsc") {
-      sortedStudents.sort((a, b) =>
-          a.name.localeCompare(b.name)
-      );
+
+    sortedStudents.sort(
+      (a, b) =>
+        a.name.localeCompare(b.name)
+    );
+
   }
+
 
   if (sortOption === "nameDesc") {
-      sortedStudents.sort((a, b) =>
-          b.name.localeCompare(a.name)
-      );
+
+    sortedStudents.sort(
+      (a, b) =>
+        b.name.localeCompare(a.name)
+    );
+
   }
+
 
   if (sortOption === "ageAsc") {
-      sortedStudents.sort((a, b) =>
-          a.age - b.age
-      );
+
+    sortedStudents.sort(
+      (a, b) =>
+        Number(a.age) -
+        Number(b.age)
+    );
+
   }
+
 
   if (sortOption === "ageDesc") {
-      sortedStudents.sort((a, b) =>
-          b.age - a.age
-      );
+
+    sortedStudents.sort(
+      (a, b) =>
+        Number(b.age) -
+        Number(a.age)
+    );
+
   }
-
-
 
 
   return (
-    <div>
+    <div className="mx-auto w-full max-w-7xl">
 
- 
-  
-      {/* Student filters file card */}
+      {/* Page Header */}
+
+      <div>
+
+        <p className="text-sm font-semibold text-blue-600">
+          Student Management
+        </p>
+
+        <h1 className="mt-1 text-2xl font-bold text-gray-900 sm:text-3xl">
+          Students
+        </h1>
+
+        <p className="mt-2 text-sm text-gray-500">
+          Search, filter and manage students.
+        </p>
+
+      </div>
+
+
+      {/* Filters */}
+
       <StudentFilters
         searchTerm={searchTerm}
         setSearchTerm={setSearchTerm}
@@ -159,15 +169,16 @@ const Students = () => {
       />
 
 
+      {/* Students */}
 
-      {/* student list  */}
-      <StudentTable
-          sortedStudents={sortedStudents}
-          onDelete={handleDeleteStudent}
-          onEdit={handleEditStudent}
+      <StudentList
+        sortedStudents={sortedStudents}
+        onDelete={handleDeleteStudent}
+        onEdit={handleEditStudent}
       />
-    </div>
-  )
-}
 
-export default Students
+    </div>
+  );
+};
+
+export default Students;

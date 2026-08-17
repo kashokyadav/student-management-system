@@ -1,19 +1,38 @@
-import React from 'react'
+import React from "react";
+
 import StudentsBarChart from "../charts/StudentsBarChart";
 import StudentsPieChart from "../charts/StudentsPieChart";
 
 const DashboardCharts = () => {
   return (
-    <div className="mt-8 bg-white rounded-xl shadow-md p-6">
+    <section className="mt-6">
 
-      <h2 className="text-2xl font-semibold mb-6">
-        Student Analytics
-      </h2>
+      <div className="mb-5">
 
-      <StudentsBarChart />
-      <StudentsPieChart />
+        <h2 className="text-xl font-bold text-gray-900 sm:text-2xl">
+          Student Analytics
+        </h2>
 
-    </div>
+        <p className="mt-1 text-sm text-gray-500">
+          Visual overview of student data.
+        </p>
+
+      </div>
+
+      <div className="
+        grid
+        grid-cols-1
+        gap-6
+        xl:grid-cols-2
+      ">
+
+        <StudentsBarChart />
+
+        <StudentsPieChart />
+
+      </div>
+
+    </section>
   );
 };
 

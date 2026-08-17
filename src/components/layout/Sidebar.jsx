@@ -1,37 +1,88 @@
-import React from 'react'
-import { Link } from "react-router-dom";
+import React from "react";
+import { NavLink } from "react-router-dom";
+
+import {
+  LayoutDashboard,
+  Users,
+  UserPlus,
+  Settings,
+} from "lucide-react";
+
 const Sidebar = () => {
 
+  const links = [
+    {
+      name: "Dashboard",
+      path: "/",
+      icon: LayoutDashboard,
+    },
+    {
+      name: "Students",
+      path: "/students",
+      icon: Users,
+    },
+    {
+      name: "Add Student",
+      path: "/addstudent",
+      icon: UserPlus,
+    },
+    {
+      name: "Settings",
+      path: "/settings",
+      icon: Settings,
+    },
+  ];
+
   return (
-    <aside className="w-64 bg-gray-800 text-white p-5">
+    <aside className="hidden w-64 shrink-0 border-r border-gray-200 bg-white lg:block">
 
-      <h2 className="text-xl font-bold mb-6">
-        Menu
-      </h2>
+      <div className="sticky top-16 h-[calc(100vh-64px)] p-4">
 
-      <ul className="space-y-4">
+        <nav className="space-y-2">
 
-        <li className="hover:text-yellow-300 cursor-pointer">
-          <Link to="/">Dashboard</Link>
-        </li>
+          {links.map((link) => {
 
-        <li className="hover:text-yellow-300 cursor-pointer">
-          <Link to="/students">Students</Link>
-        </li>
+            const Icon = link.icon;
 
-        <li className="hover:text-yellow-300 cursor-pointer">
-          <Link to="/addstudent">AddStudent </Link>
-        </li>
+            return (
+              <NavLink
+                key={link.path}
+                to={link.path}
+                className={({ isActive }) =>
+                  `
+                  flex
+                  items-center
+                  gap-3
+                  rounded-xl
+                  px-4
+                  py-3
+                  text-sm
+                  font-medium
+                  transition
+                  ${
+                    isActive
+                      ? "bg-blue-50 text-blue-600"
+                      : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+                  }
+                  `
+                }
+              >
+                <Icon size={19} />
 
-        <li className="hover:text-yellow-300 cursor-pointer">
-          <Link to="/settings">Settings</Link>
-        </li>
+                <span>
+                  {link.name}
+                </span>
 
-      </ul>
+              </NavLink>
+            );
+          })}
+
+        </nav>
+
+      </div>
 
     </aside>
   );
+};
 
-}
-
-export default Sidebar
+export default Sidebar;
