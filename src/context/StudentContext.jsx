@@ -1,24 +1,11 @@
-import { createContext, useState, useEffect } from "react";
-import studentsData from "../data/students";
+import React, { createContext, useState } from "react";
+import defaultStudents from "../data/students";
 
 const StudentContext = createContext();
 
-export function StudentProvider({ children }) {
+export const StudentProvider = ({ children }) => {
 
-  const [students, setStudents] = useState(() => {
-    const savedStudents = localStorage.getItem("students");
-
-    return savedStudents
-      ? JSON.parse(savedStudents)
-      : studentsData;
-  });
-
-  useEffect(() => {
-    localStorage.setItem(
-      "students",
-      JSON.stringify(students)
-    );
-  }, [students]);
+  const [students, setStudents] = useState(defaultStudents);
 
   return (
     <StudentContext.Provider
@@ -30,6 +17,6 @@ export function StudentProvider({ children }) {
       {children}
     </StudentContext.Provider>
   );
-}
+};
 
 export default StudentContext;

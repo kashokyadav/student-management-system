@@ -22,67 +22,44 @@ const StudentDetails = () => {
     (student) => student.id.toString() === id
   );
 
-  // Student not found
-  if (!student) {
-    return (
-      <div className="flex min-h-[60vh] items-center justify-center px-4">
 
-        <div
+if (!student) {
+  return (
+    <div className="flex min-h-[60vh] items-center justify-center">
+
+      <div className="text-center">
+
+        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
+          Student Not Found
+        </h1>
+
+        <p className="mt-2 text-gray-500 dark:text-gray-400">
+          This student may have been deleted.
+        </p>
+
+        <Link
+          to="/students"
           className="
-            w-full
-            max-w-md
-            rounded-2xl
-            border
-            border-gray-200
-            bg-white
-            p-8
-            text-center
-            shadow-sm
-
-            dark:border-slate-700
-            dark:bg-slate-900
+            mt-6
+            inline-flex
+            rounded-xl
+            bg-blue-600
+            px-5
+            py-3
+            font-semibold
+            text-white
+            hover:bg-blue-700
           "
         >
-
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-red-100 text-red-600 dark:bg-red-500/10">
-            <User size={30} />
-          </div>
-
-          <h2 className="mt-5 text-2xl font-bold text-gray-900 dark:text-white">
-            Student Not Found
-          </h2>
-
-          <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-            The student you are looking for does not exist.
-          </p>
-
-          <Link
-            to="/students"
-            className="
-              mt-6
-              inline-flex
-              items-center
-              gap-2
-              rounded-xl
-              bg-blue-600
-              px-5
-              py-3
-              text-sm
-              font-semibold
-              text-white
-              transition
-              hover:bg-blue-700
-            "
-          >
-            <ArrowLeft size={18} />
-            Back to Students
-          </Link>
-
-        </div>
+          Back to Students
+        </Link>
 
       </div>
-    );
-  }
+
+    </div>
+  );
+}
+
 
   const handleDelete = () => {
     const updatedStudents = students.filter(
