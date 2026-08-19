@@ -8,78 +8,39 @@ import React, {
 const ThemeContext = createContext();
 
 export const ThemeProvider = ({ children }) => {
-
-  const [theme, setTheme] = useState(() => {
-    return localStorage.getItem("theme") || "system";
-  });
+  const [theme, setTheme] = useState(
+    () => localStorage.getItem("theme") || "light"
+  );
 
   useEffect(() => {
-
     const root = document.documentElement;
 
-    const applyTheme = () => {
+    root.classList.remove("dark");
 
-      let darkMode = false;
-
-      if (theme === "dark") {
-        darkMode = true;
-      }
-
-      if (theme === "system") {
-        darkMode = window.matchMedia(
-          "(prefers-color-scheme: dark)"
-        ).matches;
-      }
-
-      if (darkMode) {
-        root.classList.add("dark");
-      } else {
-        root.classList.remove("dark");
-      }
-    };
-
-    applyTheme();
+    if (theme === "dark") {
+      root.classList.add("dark");
+    }
 
     if (theme === "system") {
-
-      const mediaQuery = window.matchMedia(
+      const systemDark = window.matchMedia(
         "(prefers-color-scheme: dark)"
-      );
+      ).matches;
 
-      mediaQuery.addEventListener(
-        "change",
-        applyTheme
-      );
-
-      return () => {
-        mediaQuery.removeEventListener(
-          "change",
-          applyTheme
-        );
-      };
+      if (systemDark) {
+        root.classList.add("dark");
+      }
     }
 
     localStorage.setItem("theme", theme);
-
   }, [theme]);
 
-
   return (
-    <ThemeContext.Provider
-      value={{
-        theme,
-        setTheme,
-      }}
-    >
+    <ThemeContext.Provider value={{ theme, setTheme }}>
       {children}
     </ThemeContext.Provider>
   );
 };
 
-
-export const useTheme = () => {
-  return useContext(ThemeContext);
-};
-
+export const useTheme = () => useContext(ThemeContext);
 
 export default ThemeContext;

@@ -1,4 +1,5 @@
-import React from 'react'
+import React from "react";
+
 const StatCard = ({
   icon,
   title,
@@ -8,55 +9,191 @@ const StatCard = ({
   return (
     <div
       className="
+        group
+        relative
+        overflow-hidden
+        rounded-2xl
+        border
+        border-gray-200
         bg-white
-        rounded-xl
-        shadow-md
-        hover:shadow-xl
-        transition
+        p-5
+        shadow-sm
+
+        transition-all
         duration-300
-        p-6
+
+        hover:-translate-y-1
+        hover:shadow-lg
+
+        dark:border-slate-700
+        dark:bg-slate-900
+        dark:shadow-black/20
+        dark:hover:border-slate-600
+        dark:hover:shadow-black/30
+
+        sm:p-6
       "
     >
 
-      {/* Top */}
+      {/* Decorative background */}
 
-      <div className="flex justify-between items-center fon">
+      <div
+        className="
+          pointer-events-none
+          absolute
+          -right-8
+          -top-8
+          h-24
+          w-24
+          rounded-full
+          bg-blue-500/5
+          transition-transform
+          duration-500
+          group-hover:scale-150
 
-        <div className="text-blue-600">
+          dark:bg-blue-400/5
+        "
+      />
 
+
+      {/* ================= TOP ================= */}
+
+      <div className="relative flex items-center justify-between">
+
+        {/* Icon */}
+
+        <div
+          className="
+            flex
+            h-12
+            w-12
+            items-center
+            justify-center
+            rounded-xl
+            bg-blue-50
+            text-blue-600
+
+            transition-transform
+            duration-300
+            group-hover:scale-105
+
+            dark:bg-blue-500/10
+            dark:text-blue-400
+          "
+        >
           {icon}
-
         </div>
 
-        <span className="text-green-500 text-sm font-medium">
+
+        {/* Status */}
+
+        <div
+          className="
+            flex
+            items-center
+            gap-1.5
+            rounded-full
+            bg-emerald-50
+            px-2.5
+            py-1
+            text-xs
+            font-semibold
+            text-emerald-600
+
+            dark:bg-emerald-500/10
+            dark:text-emerald-400
+          "
+        >
+
+          {/* Status dot */}
+
+          <span
+            className="
+              h-1.5
+              w-1.5
+              rounded-full
+              bg-emerald-500
+            "
+          />
 
           Active
 
-        </span>
+        </div>
 
       </div>
 
-      {/* Middle */}
 
-      <h3 className="mt-5 text-gray-700 font-medium  text-sm">
+      {/* ================= TITLE ================= */}
 
-        {title}
+      <div className="relative mt-6">
 
-      </h3>
+        <p
+          className="
+            text-sm
+            font-medium
+            text-gray-500
 
-      <p className="text-4xl font-bold mt-2">
+            dark:text-gray-400
+          "
+        >
+          {title}
+        </p>
 
-        {value}
 
-      </p>
+        {/* ================= VALUE ================= */}
 
-      {/* Bottom */}
+        <p
+          className="
+            mt-2
+            text-3xl
+            font-bold
+            tracking-tight
+            text-gray-900
 
-      <p className="text-gray-700 text-sm font-medium mt-3">
+            dark:text-white
 
-        {subtitle}
+            sm:text-4xl
+          "
+        >
+          {value}
+        </p>
 
-      </p>
+
+        {/* ================= SUBTITLE ================= */}
+
+        <p
+          className="
+            mt-2
+            text-xs
+            font-medium
+            text-gray-400
+
+            dark:text-gray-500
+
+            sm:text-sm
+          "
+        >
+          {subtitle}
+        </p>
+
+      </div>
+
+
+      {/* Bottom accent */}
+
+      <div
+        className="
+          absolute
+          bottom-0
+          left-0
+          h-1
+          w-0
+          bg-blue-600
+          transition-all
+          duration-300
+          group-hover:w-full
+        "
+      />
 
     </div>
   );

@@ -1,13 +1,117 @@
-import React from 'react'
+import React from "react";
+import { GraduationCap, Heart } from "lucide-react";
 
 const Footer = () => {
   return (
-    <div className=' bottom-0 bg-white w-full flex justify-center items-center '>
-     <h3 className='p-4 text-2xl font-medium' >
-        @2026 This is SM System by - Kullu Ashok
-     </h3>
-    </div>
-  )
-}
+    <footer
+      className="
+        border-t
+        border-gray-200
+        bg-white
+        px-4
+        py-6
+        dark:border-slate-700
+        dark:bg-slate-900
+        transition-colors
+        duration-300
+      "
+    >
+      <div
+        className="
+          mx-auto
+          flex
+          max-w-7xl
+          flex-col
+          items-center
+          gap-4
+          text-center
+          sm:flex-row
+          sm:justify-between
+          sm:text-left
+        "
+      >
 
-export default Footer
+        {/* Brand */}
+        <div className="flex items-center gap-2">
+
+          <div
+            className="
+              flex
+              h-9
+              w-9
+              items-center
+              justify-center
+              rounded-lg
+              bg-blue-600
+              text-white
+            "
+          >
+            <GraduationCap size={20} />
+          </div>
+
+          <div>
+            <p className="font-semibold text-gray-900 dark:text-white">
+              Student Management
+            </p>
+
+            <p className="text-xs text-gray-500 dark:text-gray-400">
+              Manage students easily
+            </p>
+          </div>
+
+        </div>
+
+
+        {/* Copyright */}
+        <p className="text-sm text-gray-500 dark:text-gray-400">
+          © {new Date().getFullYear()} Student Management System
+        </p>
+
+
+        {/* GitHub + React */}
+        <div className="flex items-center gap-4">
+
+          <a
+            href="https://github.com/kashokyadav/student-management-system"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="
+              text-sm
+              font-medium
+              text-gray-500
+              hover:text-blue-600
+              transition
+              dark:text-gray-400
+              dark:hover:text-blue-400
+            "
+          >
+            GitHub
+          </a>
+
+          <p
+            className="
+              hidden
+              items-center
+              gap-1
+              text-sm
+              text-gray-500
+              md:flex
+              dark:text-gray-400
+            "
+          >
+            Built with
+            <Heart
+              size={15}
+              className="fill-red-500 text-red-500"
+            />
+            React
+          </p>
+
+        </div>
+
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;

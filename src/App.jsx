@@ -13,12 +13,36 @@ import AddStudent from './pages/AddStudent';
  
 const App = () => {
   return (
-    <div className='min-h-screen flex flex-col bg-gray-50 '>
+        <div
+          className="
+            min-h-screen
+            flex
+            flex-col
+            bg-gray-50
+            text-gray-900
+            transition-colors
+            duration-300
+
+            dark:bg-slate-950
+            dark:text-white
+          "
+        >
       <Navbar/>
       <div className='flex flex-1'>
         <Sidebar/>
      
-        <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
+          <main
+            className="
+              min-w-0
+              flex-1
+              bg-gray-50
+              p-4
+              sm:p-6
+              lg:p-8
+
+              dark:bg-slate-950
+            "
+          >
 
           <Routes>
             <Route path="/" element={<Dashboard />} />

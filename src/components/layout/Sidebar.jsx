@@ -34,7 +34,21 @@ const Sidebar = () => {
   ];
 
   return (
-    <aside className="hidden w-64 shrink-0 border-r border-gray-200 bg-white lg:block">
+          <aside
+        className="
+          hidden
+          w-64
+          shrink-0
+          border-r
+          border-gray-200
+          bg-white
+
+          dark:border-slate-800
+          dark:bg-slate-900
+
+          lg:block
+        "
+      >
 
       <div className="sticky top-16 h-[calc(100vh-64px)] p-4">
 

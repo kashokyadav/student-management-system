@@ -1,5 +1,4 @@
-import React from "react";
-import { useContext } from "react";
+import React, { useContext } from "react";
 import StudentContext from "../../context/StudentContext";
 
 import {
@@ -11,12 +10,10 @@ import {
   Legend,
 } from "recharts";
 
-
-
-
 const StudentsPieChart = () => {
-
   const { students } = useContext(StudentContext);
+
+  // Count students by course
   const courseCounts = students.reduce((acc, student) => {
     const course = student.course.trim().toLowerCase();
 
@@ -25,6 +22,7 @@ const StudentsPieChart = () => {
     return acc;
   }, {});
 
+  // Convert data for Recharts
   const chartData = Object.entries(courseCounts).map(
     ([course, count]) => ({
       course,
@@ -41,23 +39,60 @@ const StudentsPieChart = () => {
     "#06B6D4",
   ];
 
-
   return (
-    <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-6">
+    <div
+      className="
+        w-full
+        rounded-2xl
+        border
+        border-gray-200
+        bg-white
+        p-4
+        shadow-sm
+
+        sm:p-6
+
+        dark:border-slate-700
+        dark:bg-slate-900
+
+        transition-colors
+        duration-300
+      "
+    >
 
       {/* Header */}
-      <div className="mb-6">
-        <h2 className="text-2xl font-bold text-gray-800">
+      <div className="mb-4 sm:mb-6">
+
+        <h2
+          className="
+            text-xl
+            font-bold
+            text-gray-900
+
+            sm:text-2xl
+
+            dark:text-white
+          "
+        >
           Course Distribution
         </h2>
 
-        <p className="text-sm text-gray-500 mt-1">
+        <p
+          className="
+            mt-1
+            text-sm
+            text-gray-500
+
+            dark:text-gray-400
+          "
+        >
           Number of students enrolled in each course
         </p>
+
       </div>
 
       {/* Chart */}
-      <div className="w-full h-[350px]">
+      <div className="h-[300px] w-full sm:h-[350px]">
 
         <ResponsiveContainer width="100%" height="100%">
 
@@ -68,9 +103,9 @@ const StudentsPieChart = () => {
               dataKey="students"
               nameKey="course"
               cx="50%"
-              cy="50%"
-              innerRadius={60}
-              outerRadius={110}
+              cy="45%"
+              innerRadius={55}
+              outerRadius={95}
               paddingAngle={4}
               label
             >
@@ -90,6 +125,10 @@ const StudentsPieChart = () => {
               verticalAlign="bottom"
               align="center"
               iconType="circle"
+              wrapperStyle={{
+                fontSize: "13px",
+                paddingTop: "10px",
+              }}
             />
 
           </PieChart>
@@ -100,7 +139,6 @@ const StudentsPieChart = () => {
 
     </div>
   );
-}
+};
 
-
-export default StudentsPieChart
+export default StudentsPieChart;

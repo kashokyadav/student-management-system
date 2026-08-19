@@ -5,6 +5,7 @@ import { BrowserRouter } from "react-router-dom";
 import "./index.css";
 
 import App from "./App.jsx";
+
 import { StudentProvider } from "./context/StudentContext";
 import { ThemeProvider } from "./context/ThemeContext";
 

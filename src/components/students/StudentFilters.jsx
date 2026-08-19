@@ -9,31 +9,71 @@ const StudentFilters = ({
   setSortOption,
 }) => {
   return (
-    <div className="mt-6 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-gray-100 sm:p-5">
+    <div
+      className="
+        mt-6
+        rounded-2xl
+        border
+        border-gray-200
+        bg-white
+        p-4
+        shadow-sm
+        transition-colors
+        duration-300
 
-      {/* Header */}
+        dark:border-slate-700
+        dark:bg-slate-900
+
+        sm:p-5
+      "
+    >
+
+      {/* ================= HEADER ================= */}
+
       <div className="mb-4">
 
-        <h2 className="text-lg font-bold text-gray-900">
+        <h2
+          className="
+            text-lg
+            font-bold
+            text-gray-900
+
+            dark:text-white
+          "
+        >
           Find Students
         </h2>
 
-        <p className="mt-1 text-sm text-gray-400">
+        <p
+          className="
+            mt-1
+            text-sm
+            text-gray-400
+
+            dark:text-gray-400
+          "
+        >
           Search, filter and sort students
         </p>
 
       </div>
 
-      {/* Filters */}
-      <div className="
-        grid
-        grid-cols-1
-        gap-3
-        sm:grid-cols-2
-        lg:grid-cols-3
-      ">
 
-        {/* Search */}
+      {/* ================= FILTERS ================= */}
+
+      <div
+        className="
+          grid
+          grid-cols-1
+          gap-3
+
+          sm:grid-cols-2
+          lg:grid-cols-3
+        "
+      >
+
+        {/* ================= SEARCH ================= */}
+
         <div className="sm:col-span-2 lg:col-span-1">
 
           <input
@@ -45,25 +85,37 @@ const StudentFilters = ({
               w-full
               rounded-xl
               border
-              border-gray-200
+              border-gray-300
               bg-gray-50
               px-4
               py-3
               text-sm
-              text-gray-800
+              text-gray-900
               outline-none
-              transition
+
               placeholder:text-gray-400
+
+              transition-all
+              duration-300
+
               focus:border-blue-500
-              focus:bg-white
               focus:ring-2
-              focus:ring-blue-100
+              focus:ring-blue-500/20
+
+              dark:border-slate-600
+              dark:bg-slate-800
+              dark:text-white
+              dark:placeholder:text-gray-500
+
+              dark:focus:border-blue-500
             "
           />
 
         </div>
 
-        {/* Course */}
+
+        {/* ================= COURSE ================= */}
+
         <select
           value={selectedCourse}
           onChange={(e) => setSelectedCourse(e.target.value)}
@@ -71,19 +123,29 @@ const StudentFilters = ({
             w-full
             rounded-xl
             border
-            border-gray-200
+            border-gray-300
             bg-gray-50
             px-4
             py-3
             text-sm
-            text-gray-800
+            text-gray-900
             outline-none
-            transition
+
+            transition-all
+            duration-300
+
             focus:border-blue-500
             focus:ring-2
-            focus:ring-blue-100
+            focus:ring-blue-500/20
+
+            dark:border-slate-600
+            dark:bg-slate-800
+            dark:text-white
+
+            dark:focus:border-blue-500
           "
         >
+
           <option value="All">
             All Courses
           </option>
@@ -106,7 +168,9 @@ const StudentFilters = ({
 
         </select>
 
-        {/* Sort */}
+
+        {/* ================= SORT ================= */}
+
         <select
           value={sortOption}
           onChange={(e) => setSortOption(e.target.value)}
@@ -114,19 +178,29 @@ const StudentFilters = ({
             w-full
             rounded-xl
             border
-            border-gray-200
+            border-gray-300
             bg-gray-50
             px-4
             py-3
             text-sm
-            text-gray-800
+            text-gray-900
             outline-none
-            transition
+
+            transition-all
+            duration-300
+
             focus:border-blue-500
             focus:ring-2
-            focus:ring-blue-100
+            focus:ring-blue-500/20
+
+            dark:border-slate-600
+            dark:bg-slate-800
+            dark:text-white
+
+            dark:focus:border-blue-500
           "
         >
+
           <option value="default">
             Sort By
           </option>

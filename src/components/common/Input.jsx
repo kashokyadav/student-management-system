@@ -6,7 +6,7 @@ const Input = ({
   value,
   onChange,
   placeholder,
-  className = "",
+  className = "", 
 }) => {
   return (
     <input
