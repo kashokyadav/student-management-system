@@ -32,6 +32,32 @@ const StudentsBarChart = () => {
     })
   );
 
+//  if in case if no students in students list 
+  if (students.length === 0) {
+    return (
+      <div className="w-full rounded-2xl bg-white p-6 shadow-md dark:bg-slate-900">
+        <h2 className="mb-4 text-xl font-semibold text-gray-900 dark:text-white">
+          Students by Course
+        </h2>
+
+        <div className="flex h-72 items-center justify-center">
+          <div className="text-center">
+            <div className="mb-3 text-4xl">📊</div>
+
+            <h3 className="font-semibold text-gray-700 dark:text-gray-200">
+              No student data
+            </h3>
+
+            <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+              Add students to view course statistics.
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+
   return (
     <div
       className="
